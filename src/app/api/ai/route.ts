@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
   }
   try {
     if (provider === "gemini") {
-      const model = process.env.AI_MODEL || "gemini-2.0-flash";
+      const model = (process.env.AI_MODEL || "gemini-2.0-flash").replace(/\s+/g, "");
       const res = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
         {
@@ -50,7 +50,7 @@ export async function POST(req: NextRequest) {
       process.env.AI_BASE_URL ||
       (provider === "groq" ? "https://api.groq.com/openai/v1" : "https://api.openai.com/v1");
     const model =
-      process.env.AI_MODEL || (provider === "groq" ? "openai/gpt-oss-120b" : "gpt-4o-mini");
+      (process.env.AI_MODEL || (provider === "groq" ? "openai/gpt-oss-120b" : "gpt-4o-mini")).replace(/\s+/g, "");
     const messages = [
       { role: "system", content: SYSTEM },
       ...(Array.isArray(history) ? history.slice(-10) : []),

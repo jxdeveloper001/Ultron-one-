@@ -8,7 +8,7 @@ export async function GET() {
     ai: {
       configured: Boolean(process.env.AI_API_KEY || process.env.GROQ_API_KEY),
       provider: process.env.AI_PROVIDER || "groq",
-      model: process.env.AI_MODEL || "openai/gpt-oss-120b",
+      model: (process.env.AI_MODEL || "openai/gpt-oss-120b").replace(/\s+/g, ""),
     },
     google: {
       configured: Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET),
